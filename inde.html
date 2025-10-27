@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rümeysa için - Özür &amp; Mektup</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b81;--muted:#9aa4b2}
+    *{box-sizing:border-box;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif}
+    html,body{height:100%;margin:0;background:linear-gradient(160deg,#041025 0%,var(--bg) 60%);color:#e6eef8}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));width:920px;max-width:98%;border-radius:18px;box-shadow:0 10px 40px rgba(2,6,23,0.6);overflow:hidden;display:grid;grid-template-columns:1fr 420px}
+    .left{padding:36px}
+    .right{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+    h1{margin:0;font-size:28px;letter-spacing:0.4px}
+    .sub{color:var(--muted);font-size:14px;margin-top:8px}
+    .poem{margin-top:18px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .poem p{margin:8px 0;font-size:16px;line-height:1.5}
+    .letter{margin-top:18px;padding:16px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.03)}
+    .btn{margin-top:18px;display:inline-flex;gap:8px;align-items:center;background:linear-gradient(90deg,var(--accent),#ff9aa8);color:#141414;padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,107,129,0.18)}
+    .small{font-size:13px;color:var(--muted)}
+    .signature{margin-top:22px;font-weight:700}
+    .heart{font-size:48px;color:var(--accent);transform:translateY(6px)}
+    .hearts-anim{position:absolute;inset:0;pointer-events:none}
+    .right .preview{width:100%;height:100%;max-width:360px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:18px;gap:10px}
+    .hidden{display:none}
+
+    /* floating hearts */
+    .heart-dot{position:absolute;bottom:-10px;width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:4px;opacity:0.9}
+    .heart-dot:after,.heart-dot:before{content:"";position:absolute;width:18px;height:18px;background:var(--accent);border-radius:50%}
+    .heart-dot:before{top:-9px;left:0}
+    .heart-dot:after{left:9px;top:0}
+
+    /* small responsive */
+    @media (max-width:880px){.card{grid-template-columns:1fr;}.right{order:-1}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-labelledby="title">
+      <div class="left">
+        <h1 id="title">Rümeysa, senden özür dilerim.</h1>
+        <div class="sub">Bunu yazarken kalbim hızla atıyor. Ben Talha — küçük bir hatam için büyük bir pişmanlık duyuyorum.</div>
+
+        <div class="poem" aria-label="Şiir">
+          <strong>Şiirim</strong>
+          <p>Gün battı, hatam kaldı içimde —
+          Senin gülüşünse hep güneşimde.</p>
+          <p>Bir kelime eksik, bir adım geç kaldım,</p>
+          <p>Affet beni Rümeysa, sensiz ben yarım kaldım.</p>
+          <p>Kalbim sana mektup yazdı, her satırda seni andı;
+          Affınla yeniden doğmak istiyorum, bir kez daha elinden tutmak.</p>
+        </div>
+
+        <div class="letter" id="letter">
+          <strong>Mektup</strong>
+          <p>Sevgili Rümeysa,</p>
+          <p>Bu satırları yazarken ne söyleyeceğimi bilmek istedim: Haklısın. Seni üzdüğüm için çok üzgünüm. O anki düşüncesizliklerim, seni incitti; bunun sorumluluğunu alıyorum. Seni kaybetmek düşüncesi bile nefesimi kesiyor.</p>
+          <p>Beni affetmeni istiyorum. Sana daha dikkatli, daha nazik, daha anlayışlı bir Talha olmak istiyorum. Eğer izin verirsen, her gün seni daha çok sevdiğimi göstereceğim.</p>
+          <p class="signature">Sevgiyle — <span style="color:var(--accent)">Talha</span></p>
+        </div>
+
+        <button class="btn" id="revealBtn" aria-controls="magic">Kalbimi Gör</button>
+        <div class="small">Butona tıklayınca küçük bir sürpriz olacak. Eğer istersen bu mesajı değiştirebilirim.</div>
+      </div>
+
+      <div class="right">
+        <div class="preview" id="magic" aria-live="polite">
+          <div style="text-align:center">
+            <div style="font-size:22px">Rümeysa için</div>
+            <div class="heart">❤️</div>
+            <div class="small">Talha seni çok seviyor</div>
+          </div>
+          <div style="margin-top:12px;text-align:center;opacity:0.9;font-size:13px">Kabul edersen, kalbim sana ait.</div>
+        </div>
+      </div>
+
+      <div class="hearts-anim" id="hearts"></div>
+    </div>
+  </div>
+
+  <script>
+    const revealBtn = document.getElementById('revealBtn');
+    const hearts = document.getElementById('hearts');
+    const magic = document.getElementById('magic');
+    const letter = document.getElementById('letter');
+
+    function floatHearts(){
+      for(let i=0;i<10;i++){
+        const el = document.createElement('div');
+        el.className='heart-dot';
+        el.style.left = Math.random()*100 + '%';
+        el.style.bottom = '-30px';
+        const scale = 0.6 + Math.random()*1.4;
+        el.style.transform += ' scale('+scale+')';
+        hearts.appendChild(el);
+        const dur = 4000 + Math.random()*4000;
+        el.animate([
+          {transform: `translateY(0) scale(${scale})`, opacity:1},
+          {transform: `translateY(-100vh) scale(${scale})`, opacity:0}
+        ],{duration:dur,iterations:1,easing:'ease-out'});
+        setTimeout(()=> el.remove(), dur);
+      }
+    }
+
+    revealBtn.addEventListener('click',()=>{
+      // small typed reveal
+      if(revealBtn.dataset.done) return;
+      revealBtn.dataset.done = '1';
+      revealBtn.textContent = 'Kalbini Açıyorum...';
+      floatHearts();
+      let i=0; const texts = [
+        'Rümeysa...',
+        'Seni çok seviyorum.',
+        'Seni üzdüğüm için üzgünüm.',
+        'Beni affeder misin?'
+      ];
+      magic.innerHTML = '';
+      const container = document.createElement('div');
+      container.style.textAlign='center';
+      magic.appendChild(container);
+      function typeNext(){
+        if(i>=texts.length){
+          revealBtn.textContent = 'Kalbimi Gösterdim ❤';
+          // highlight letter
+          letter.style.boxShadow = '0 10px 40px rgba(255,107,129,0.12)';
+          return;
+        }
+        const p = document.createElement('div');
+        container.appendChild(p);
+        const txt = texts[i]; let k=0;
+        const t = setInterval(()=>{
+          p.textContent = txt.slice(0,k+1);
+          k++;
+          if(k>=txt.length){ clearInterval(t); i++; setTimeout(typeNext,500);} 
+        },50);
+      }
+      typeNext();
+
+      // make hearts float repeatedly for a short while
+      const heartInterval = setInterval(floatHearts,900);
+      setTimeout(()=> clearInterval(heartInterval),6000);
+    });
+  </script>
+</body>
+</html>
